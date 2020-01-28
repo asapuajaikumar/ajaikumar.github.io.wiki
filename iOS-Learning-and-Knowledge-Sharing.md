@@ -12,13 +12,14 @@ By these principles we can solve the main problems of a bad architecture:
 
 ### Example (By Ajaikumar) : 
 
-     class  CustomDataController{
+    class  CustomDataController{
 
-	func  getAllConversations(){
+	 func  getAllConversations(){
+           
+         let  jsonData =  requestDataFromAPl()
+	     let  conversations =  parseAndCreateConversationsFrom(data:jsonData)
+	     saveToDatabase(conversations:  conversations)
 
-            let  jsonData =  requestDataFromAPl()
-	    let  conversations =  parseAndCreateConversationsFrom(data:jsonData)
-	    saveToDatabase(conversations:  conversations)
          }
 
          private  func  requestDataFromAPI(){
@@ -37,33 +38,33 @@ In the above example, a class is having different responsibilities and it is bre
 
       class  CustomDataController{
 	
-        let  netCore = NetAPICore()
-	let  conversationFactory = ConversationFactory()
-	let  coreDataController = CoreDataController()
+       let  netCore = NetAPICore()
+	   let  conversationFactory = ConversationFactory()
+	   let  coreDataController = CoreDataController()
 
-      func  getAllConversations(){
-	let  jsonData = netCore.requestDataFromAPl()
-	let  conversations = 	conversationFactory.parseAndCreateConversationsFrom(data:jsonData)
-	coreDataController.saveToDatabase(conversations:  conversations)
-	}
-     }
+         func  getAllConversations(){
+	     let  jsonData = netCore.requestDataFromAPl()
+	     let  conversations = 	conversationFactory.parseAndCreateConversationsFrom(data:jsonData)
+	     coreDataController.saveToDatabase(conversations:  conversations)
+	    }
+      }
 
     class  NetAPICore{
-        func  requestDataFromAPI(){
+          func  requestDataFromAPI(){
 		//  sends  API  Request  to get  conversations  json  
-	}
+	  }
      }
 
    class  ConversationFactory{
 	func parseAndCreateConversationsFrom(data:Any)   {
 		//  Parse  the  data  and  create an array of Conversation  objects
-	}
+	   }
     }
 
-   class  CoreDataController                                          {
+   class  CoreDataController{
 	func  saveToDatabase(conversations: [Any]){
 			//  save  conversations  to CoreDataController
-	}
+	  }
    }
 
 This principle helps you to keep your classes as clean as possible, and we have the advantage of testing each and every API separately.
@@ -102,16 +103,16 @@ Now the requirement has a new feature, that is to calculate the area of not only
 
     internal func calcArea(rect: Rectangle) -> Double{
 		return “Return Rectangle area calculation here”
-	}
+	   }
      }
 
     class Circle: Shape{
         let rWidth = 0
         let rHeight = 0
 
-    internal func calcArea(rect: Rectangle) -> Double{
+      internal func calcArea(rect: Rectangle) -> Double{
 		return “Return Circle area calculation here”
-	}
+	  }
     }
 
     class AreaCalc{
