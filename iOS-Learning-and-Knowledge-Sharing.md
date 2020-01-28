@@ -55,13 +55,13 @@ In the above example, a class is having different responsibilities and it is bre
 	  }
      }
 
-   class  ConversationFactory{
+    class  ConversationFactory{
 	func parseAndCreateConversationsFrom(data:Any)   {
 		//  Parse  the  data  and  create an array of Conversation  objects
 	   }
     }
 
-   class  CoreDataController{
+    class  CoreDataController{
 	func  saveToDatabase(conversations: [Any]){
 			//  save  conversations  to CoreDataController
 	  }
@@ -85,7 +85,7 @@ To understand this principle easily let's take a basic example of calculating th
 	}
     }
 
-   Class AreaOfRechtangle{
+     Class AreaOfRechtangle{
            func calcArea(rect: Rectangle) -> Double{
 		return rect.rWidth * rect.rHeight
 	   }
@@ -93,15 +93,15 @@ To understand this principle easily let's take a basic example of calculating th
 
 Now the requirement has a new feature, that is to calculate the area of not only Rectangle even for Circle, Then we need to change our code again. So, We can overcome this by implementing Protocols.
 
-   protocol Shape{
-      func area() -> Double
-   }
+     protocol Shape{
+        func area() -> Double
+     }
 
-   class Rectangle: Shape{
-        let rWidth = 0
-        let rHeight = 0
+     class Rectangle: Shape{
+         let rWidth = 0
+         let rHeight = 0
 
-    internal func calcArea(rect: Rectangle) -> Double{
+     internal func calcArea(rect: Rectangle) -> Double{
 		return “Return Rectangle area calculation here”
 	   }
      }
@@ -113,13 +113,13 @@ Now the requirement has a new feature, that is to calculate the area of not only
       internal func calcArea(rect: Rectangle) -> Double{
 		return “Return Circle area calculation here”
 	  }
-    }
+     }
 
     class AreaCalc{
 	  func area(shape: Shape) -> Double{
 		return shape.area()
 	  }
-     } 
+      } 
  
 If there is a requirement tomorrow to calculate the area of even Triangle, we should be able to achieve it without modifying the existing AreaCalculator class.
 
@@ -127,7 +127,8 @@ If there is a requirement tomorrow to calculate the area of even Triangle, we sh
 
 Child classes should never break the parent class type definitions
 
-It means, we must make sure that new derived classes should extend the base classes without changing the base class behavior
+It means, we must make sure that new derived classes should extend the base classes without changing the base 
+ class behavior
 
 	Protocol Shape{
       		func area() -> Double
@@ -215,8 +216,8 @@ High-level modules should not depend on low-level modules both should depend on 
                 //array  of  previous  conversation  is  downloaded  from API,  parsed  and created. database. 
                saveToDatabase(conversations:  conversations)
           }
-     }
-     class CoreDataController 	{
+      }
+       class CoreDataController 	{
         func  saveToDatabase(conversations:[Any]){
         //  save  conversations  to CoreDataController 
         }
