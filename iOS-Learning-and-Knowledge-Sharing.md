@@ -122,4 +122,144 @@ Now the requirement has a new feature, that is to calculate the area of not only
  
 If there is a requirement tomorrow to calculate the area of even Triangle, we should be able to achieve it without modifying the existing AreaCalculator class.
 
-//Continue in the next class by Ajaikumar
+## Liskov’s Substitution Principle
+
+Child classes should never break the parent class type definitions
+
+It means, we must make sure that new derived classes should extend the base classes without changing the base class behavior
+
+	Protocol Shape{
+      		func area() -> Double
+	}
+
+	Class Rectangle: Shape{
+  		  let rWidth = 0
+  		  let rHeight = 0
+
+   	 internal func calcArea(rect: Rectangle) -> Double{
+		return “Return Rectangle area calculation here”
+		}
+	}
+
+	class Circle: Shape{
+    		let rWidth = 0
+   		 let rHeight = 0
+
+   	 internal func calcArea(rect: Rectangle) -> Double{
+		return “Return Circle area calculation here”
+		}
+	}
+
+The Interface Segregation Principle
+
+Clients should not be forced to depend upon interfaces that they do not use.
+
+	protocol GestureProtocol {
+    	func didTap()
+    	func didDoubleTap()
+    	func didLongPress()
+	}
+
+The Protocol implementation as follows
+
+ 	class SuperButton: GestureProtocol {
+   		 func didTap() {
+        // send tap action
+    	}
+
+    	func didDoubleTap() {
+        // send double tap action
+    	}
+
+    	func didLongPress() {
+      	 // send long press action
+    	}
+	}
+
+In some cases, if we need only one function implementation and not required of remaining functions even those cases we need to implement all functions to satisfy the protocol implementation. To overcome this we can follow the ISP.
+
+	protocol TapProtocol {
+   		  func didTap()
+	}
+
+	protocol DoubleTapProtocol {
+ 	 	  func didDoubleTap()
+	}
+
+	protocol LongPressProtocol {
+  		  func didLongPress()
+	}
+
+	class PoorButton: TapProtocol {
+   		 func didTap() {
+                    // send tap action
+    	         }
+	}
+
+
+
+## The Dependency Inversion Principle (DIP)
+High-level modules should not depend on low-level modules both should depend on Abstractions
+
+
+       class ConversationDataController	{
+           let  database:  CoreDataController
+           init(inDatabase:CoreDataController){
+  	      database =  inDatabase
+           }
+
+          func  getAllConversations(){
+               let  conversations =  [Any]() 	
+                //  array  of  previous  Conversations
+                //array  of  previous  conversation  is  downloaded  from API,  parsed  and created. database. 
+               saveToDatabase(conversations:  conversations)
+          }
+     }
+     class CoreDataController 	{
+        func  saveToDatabase(conversations:[Any]){
+        //  save  conversations  to CoreDataController 
+        }
+    }
+
+here the CoreDataController is a low-level module, its easy to reuse in other projects, the problem is with high-level module ConversationDataController, it's tightly coupled with CoreDataController.
+
+We can solve this dependency using a Database Protocol. In this way, ConversationDataController can use the abstract protocol without caring for the type of database used, let's see how the ConversationDataController will look after applying this.
+
+
+	protocol  Database{
+		func  saveToDatabase(conversations:[Any])
+	}
+
+	class ConversationDataController{
+
+		let  database: Database
+
+		init(inDatabase:Database){
+
+				database=  inDatabase
+		}
+
+		func  getAllConversations(){
+			
+			let  conversations = [Any]()   //  array of  previous  Conversations
+			//array  of  previous  conversation  is downloaded  from API,  parsed  and  created.
+			
+			database.saveToDatabase(conversations:  conversations)
+		}
+	}
+		
+	class CoreDataController : Database{
+
+		func  saveToDatabase(conversations:[Any]){
+				//  save  conversations  to CoreDataController
+		}
+        }
+
+
+Hope you understand all the principles well. 
+
+Thank you.
+Ajaikumar.
+
+
+
